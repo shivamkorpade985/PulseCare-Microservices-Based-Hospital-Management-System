@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: REPLACE_ME
+
+server:
+  port: REPLACE_ME
+
+eureka:
+  client:
+    register-with-eureka: REPLACE_ME
+    fetch-registry: REPLACE_ME
