@@ -15,10 +15,11 @@ import java.util.Map;
 @Component
 public class JwtUtil {
 
-    private static final Long JWT_TOKEN_VALIDITY = 5 * 60 * 60L; // 5 hours
+    private static final Long JWT_TOKEN_VALIDITY = 10 * 24 * 60 * 60L; // 10 days (It is done only for testing purpose . After sometime it should be kept as small as possible)
+
 
     @Value("${jwt.secret}")
-    private static String SECRET; // Replace with your actual secret key
+    private String SECRET; // Replace with your actual secret key
 
     public String generateToken(UserDetails userDetails){
         Map<String, Object> claims = new HashMap<>();

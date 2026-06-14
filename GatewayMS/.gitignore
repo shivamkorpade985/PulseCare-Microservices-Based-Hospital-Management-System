@@ -31,3 +31,30 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# ===============================
+# 🔐 Secrets & Config (VERY IMPORTANT)
+# ===============================
+.env
+application.properties
+application.yml
+application-dev.properties
+application-prod.properties
+
+# ===============================
+# 🧪 Test / Temp
+# ===============================
+/test-output/
+/reports/
+
+# ===============================
+# 📦 Node (if frontend later added)
+# ===============================
+node_modules/
+dist/
+
+# ===============================
+# 🚫 Misc
+# ===============================
+*.tmp
+*.swp

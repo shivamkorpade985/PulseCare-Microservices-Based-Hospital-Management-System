@@ -2,6 +2,7 @@ package com.hms.pharmacy.dto;
 
 import com.hms.pharmacy.entity.Medicine;
 import com.hms.pharmacy.entity.MedicineInventory;
+import com.hms.pharmacy.enums.StockStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -26,6 +27,8 @@ public class MedicineInventoryDTO {
     private Integer quantity; // Quantity of the medicine
     private LocalDate expiryDate; // Expiry data of the batch
     private LocalDate addedDate;
+    private Integer initialQuantity; // To track the initial quantity added to inventory
+    private StockStatus status;
 
     public MedicineInventory toEntity(){
 
@@ -35,7 +38,9 @@ public class MedicineInventoryDTO {
                 this.batchNo,
                 this.quantity,
                 this.expiryDate,
-                this.addedDate
+                this.addedDate,
+                this.initialQuantity,
+                this.status
         );
     }
 }

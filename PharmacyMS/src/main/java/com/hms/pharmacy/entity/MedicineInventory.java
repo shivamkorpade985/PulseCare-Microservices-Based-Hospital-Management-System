@@ -1,6 +1,7 @@
 package com.hms.pharmacy.entity;
 
 import com.hms.pharmacy.dto.MedicineInventoryDTO;
+import com.hms.pharmacy.enums.StockStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -15,6 +16,15 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(
+        name = "medicine_inventory",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_medicine_batch",
+                        columnNames = {"medicine_id", "batch_no"}
+                )
+        }
+)
 public class MedicineInventory {
 
     @Id
@@ -38,14 +48,23 @@ public class MedicineInventory {
     @Column(name = "added_date", nullable = false)
     private LocalDate addedDate;
 
+    @Column(name = "initial_quantity", nullable = false)
+    private Integer initialQuantity; // To track the initial quantity added to inventory
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private StockStatus status;
+
     public MedicineInventoryDTO toDTO(){
         return new MedicineInventoryDTO(
                 this.id,
-                medicine != null ? this.medicine.getId() : null, // Only set the medicine ID in the DTO
+                this.medicine != null ? this.medicine.getId() : null, // Only set the medicine ID in the DTO
                 this.batchNo,
                 this.quantity,
                 this.expiryDate,
-                this.addedDate
+                this.addedDate,
+                this.initialQuantity,
+                this.status
         );
     }
 

@@ -21,14 +21,6 @@ public class ExceptionControllerAdvice {
     @Autowired
     Environment environment;
 
-//    @ExceptionHandler(Exception.class)
-//    public ResponseEntity<ErrorInfo> exceptionHandler() {
-//        Erro  rInfo error = new ErrorInfo("Some Error Occurred",
-//                HttpStatus.INTERNAL_SERVER_ERROR.value(), LocalDateTime.now());
-//
-//        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
-//    }
-
     @ExceptionHandler(HmsException.class)
     public ResponseEntity<ErrorInfo> HmsExceptionHandler(HmsException e) {
         ErrorInfo error = new ErrorInfo(environment.getProperty(e.getMessage()),
@@ -37,7 +29,7 @@ public class ExceptionControllerAdvice {
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    /*@ExceptionHandler({MethodArgumentNotValidException.class,
+    /*  @ExceptionHandler({MethodArgumentNotValidException.class,
             ConstraintViolationException.class})
     public ResponseEntity<ErrorInfo> handleValidationExceptions(Exception e) {
         String errorMsg;

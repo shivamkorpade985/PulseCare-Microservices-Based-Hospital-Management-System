@@ -93,4 +93,10 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         });
         return prescriptionDetails;
     }
+
+    @Override
+    public List<MedicineDTO> getMedicinesByPatientId(Long patientId) throws HmsException {
+        List<Long> prescriptionIds = prescriptionRepository.findAllPreIdsByPatient(patientId);
+        return medicineService.getMedicinesByPrescriptionIds(prescriptionIds);
+    }
 }
