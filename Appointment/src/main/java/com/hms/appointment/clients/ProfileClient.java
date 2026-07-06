@@ -18,7 +18,7 @@ public interface ProfileClient {
     @GetMapping("profile/doctor/exists/{id}")
     public Boolean doctorExists(@PathVariable Long id);
 
-    @GetMapping("profile/doctor/exists/{id}")
+    @GetMapping("profile/patient/exists/{id}")
     public Boolean patientExists(@PathVariable Long id);
 
     @GetMapping("profile/patient/get/{id}")
