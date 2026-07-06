@@ -423,9 +423,9 @@ classDiagram
     }
 
     Appointment --> AppointmentStatus : status
-    ApRecord --> Appointment : "1:1 appointment"
-    Prescription --> Appointment : "1:1 appointment"
-    PrescriptionMedicine --> Prescription : "M:1 prescription"
+    ApRecord "1" --> "1" Appointment
+    Prescription "1" --> "1" Appointment
+    PrescriptionMedicine "*" --> "1" Prescription
     AppointmentController --> ProfileClient_Appt : validates
 
     %% ════════════════════════════════════════════
@@ -524,10 +524,10 @@ classDiagram
 
     PharmMedicine --> MedicineCategory : category
     PharmMedicine --> MedicineType : type
-    MedicineInventory --> PharmMedicine : "M:1 medicine"
+    MedicineInventory "*" --> "1" PharmMedicine
     MedicineInventory --> StockStatus : status
-    SaleItem --> Sale : "M:1 sale"
-    SaleItem --> PharmMedicine : "M:1 medicine"
+    SaleItem "*" --> "1" Sale
+    SaleItem "*" --> "1" PharmMedicine
 
     %% ════════════════════════════════════════════
     %% NAMESPACE: MediaMS (mediadb)
@@ -573,11 +573,11 @@ classDiagram
     %% ════════════════════════════════════════════
     %% CROSS-SERVICE DEPENDENCIES (OpenFeign)
     %% ════════════════════════════════════════════
-    ProfileClient_User ..> Doctor : "creates"
-    ProfileClient_User ..> Patient : "creates"
-    ProfileClient_Appt ..> Doctor : "lookups"
-    ProfileClient_Appt ..> Patient : "lookups"
-    TokenFilter ..> UserController : "routes to"
+    ProfileClient_User ..> Doctor : creates
+    ProfileClient_User ..> Patient : creates
+    ProfileClient_Appt ..> Doctor : lookups
+    ProfileClient_Appt ..> Patient : lookups
+    TokenFilter ..> UserController : routes to
 ```
 
 ### 5.2 Class Diagram — PlantUML
@@ -1073,17 +1073,17 @@ classDiagram
         createdAt = "2026-07-06T11:30"
     }
 
-    user1 --> doctor1 : "profileId = 1"
-    user2 --> patient1 : "profileId = 1"
-    appt1 --> record1 : "1:1"
-    appt1 --> rx1 : "1:1"
-    rx1 --> med1 : "1:M"
-    rx1 --> med2 : "1:M"
-    pharmMed1 --> inv1 : "1:M"
-    sale1 --> saleItem1 : "1:M"
-    sale1 --> saleItem2 : "1:M"
-    saleItem1 --> pharmMed1 : "references"
-    saleItem2 --> pharmMed2 : "references"
+    user1 "1" --> "1" doctor1
+    user2 "1" --> "1" patient1
+    appt1 "1" --> "1" record1
+    appt1 "1" --> "1" rx1
+    rx1 "1" --> "*" med1
+    rx1 "1" --> "*" med2
+    pharmMed1 "1" --> "*" inv1
+    sale1 "1" --> "*" saleItem1
+    sale1 "1" --> "*" saleItem2
+    saleItem1 --> pharmMed1
+    saleItem2 --> pharmMed2
 ```
 
 ### 6.2 Object Diagram — PlantUML
